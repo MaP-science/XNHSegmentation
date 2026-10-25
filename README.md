@@ -11,8 +11,9 @@ Code for our paper in *Brain Structure and Function* (2026).
 
 ## Regarding Data
 
-Data can be downloaded from => .....
-There are two XNH volumes as presented in the Paper: CC is the extended FOV XNH from splenium region of the Monkey brain and CS presents the XNH volume from semiovale. Information regarding data are given in ....
+Data can be downloaded from here: 
+please dont forget to cite the papers included in the data folder.
+There are two XNH volumes as presented in the Paper: CC is the extended FOV XNH from splenium region of the Monkey brain and CS presents the XNH volume from semiovale. Information regarding data are given in paper and data folder.
 
 Each volume is split along its slice axis (last dimension) into four quarters:
 
@@ -20,7 +21,7 @@ Each volume is split along its slice axis (last dimension) into four quarters:
 |---|---|
 | 1 and 2 | Training |
 | 3 | Validation |
-| 4 | Not used (unseen) |
+| 4 | Unseen/External test (not used during training/validation) |
 
 The training and validation parts are cut into overlapping chunks to get more subjects. Patches (size set in `config.py`, default 128×128×128) are sampled mostly from the foreground, and half of the training subjects are augmented (flip, rotation, scaling).
 
@@ -32,7 +33,8 @@ You can choose:
 ## Installation
 
 ```bash
-git clone https://github.com/mahsaamirrashedi/XNHSegmentation.git
+git clone https://github.com/MaP-science/XNHSegmentation.git
+cd XNHSegmentation
 pip install -r requirements.txt
 ```
 
