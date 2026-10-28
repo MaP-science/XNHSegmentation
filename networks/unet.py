@@ -9,8 +9,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-# Modified by Mahsa Amirrashedi (2026): added deep supervision (one output layer per decoder level) to MONAI's BasicUNet.
-#Changed the default feature channels to (64, 128, 256, 512, 1024, 64).
+# Modified by Mahsa Amirrashedi (2026): 
+# Added deep supervision (one output layer per decoder level) to MONAI's BasicUNet.
+# Changed the default feature channels to (64, 128, 256, 512, 1024, 64).
  
 """U-Net with deep supervision.
  

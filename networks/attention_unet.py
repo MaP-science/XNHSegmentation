@@ -9,14 +9,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-# Modified by Mahsa Amirrashedi (2026): # 
+# Modified by Mahsa Amirrashedi (2026):  
 # - Added attention gates to the skip connections.
 # - Added deep supervision with an output layer at each decoder level.
 # - Changed the default feature channels to (64, 128, 256, 512, 1024, 64).
  
 """Attention U-Net with deep supervision.
  
-Same as our U-Net (networks/unet.py), with an attention gate on every skip connection.
+Same as  U-Net (networks/unet.py), with an attention gate on every skip connection.
 Uses blocks from MONAI's BasicUNet (https://github.com/Project-MONAI/MONAI, Apache License 2.0).
  
 The forward pass returns a list of 4 outputs, from coarsest to finest resolution:

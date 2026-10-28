@@ -1,7 +1,5 @@
 # 3D Segmentation of Brain White Matter Microstructures from Sparsely Annotated X-ray Nano-Holotomography Data
 
-Code for our paper in *Brain Structure and Function* (2026). 
-
 **Authors:** Mahsa Amirrashedi<sup>1,2\*</sup>, Hans Martin Kjer<sup>1</sup>, Miren Lur Barquin Torre<sup>1,2</sup>, Tim B. Dyrby<sup>1,2\*</sup>
 
 <sup>1</sup> Department of Applied Mathematics and Computer Science, Technical University of Denmark, Anker Engelunds Vej 1, Kgs. Lyngby, 2800, Denmark
@@ -93,6 +91,7 @@ Results go to `results/`: the best model (`*_best.pt`), the last model (`*_last.
   author  = {Amirrashedi, Mahsa and Kjer, Hans Martin and Barquin Torre, Miren Lur and Dyrby, Tim B.},
   journal = {Brain Structure and Function},
   year    = {2026}
+  DOI    = {10.1007/s00429-026-03210-9}
 }
 ```
 ## License 
