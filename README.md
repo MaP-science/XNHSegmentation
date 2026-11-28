@@ -7,11 +7,13 @@
 
 <sup>\*</sup> Corresponding author
 
+DOI : https://doi.org/10.1007/s00429-026-03210-9 
+
 ## Regarding Data
 
-Data can be downloaded from here: 
-please dont forget to cite the papers included in the data folder.
-There are two XNH volumes as presented in the Paper: CC is the extended FOV XNH from splenium region of the Monkey brain and CS presents the XNH volume from semiovale. Information regarding data are given in paper and data folder.
+Data can be downloaded from here: https://zenodo.org/records/23722083.
+Please dont forget to cite the papers included in the data folder.
+There are two XNH volumes as presented in the Paper: CC is the extended FOV XNH from splenium region of the Monkey brain and CS presents the XNH volume from semiovale. Information regarding data are given in paper and data folder. Read paper for more detail.
 
 Each volume is split along its slice axis (last dimension) into four quarters:
 
@@ -91,6 +93,9 @@ Results go to `results/`: the best model (`*_best.pt`), the last model (`*_last.
   author  = {Amirrashedi, Mahsa and Kjer, Hans Martin and Barquin Torre, Miren Lur and Dyrby, Tim B.},
   journal = {Brain Structure and Function},
   year    = {2026}
+  volume  = {231}
+  number  = {9}
+  pages   = {182}
   DOI    = {10.1007/s00429-026-03210-9}
 }
 ```

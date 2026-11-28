@@ -60,7 +60,7 @@ NUM_EPOCHS = 1000
 MIXED_PRECISION = False  # True: faster training with 16-bit numbers on the GPU (results differ slightly). Never used in the paper. 
 PATIENCE = 10            # early stopping: epochs without improvement
 EARLY_STOP_START = 800   # early stopping is only checked after this epoch
-SEED = 42
+SEED = 42                # random seed for reproducibility (affects data shuffling,weight initialization, etc.)
 
 # Folder where trained models and loss logs are saved (created if it does not exist)
 OUTPUT_DIR = "./results/"
@@ -69,6 +69,7 @@ OUTPUT_DIR = "./results/"
 # The model settings above (MODEL, NUM_CLASSES, N_DIM, PATCH_SIZE) must be the same as in training.
 # The model used is OUTPUT_DIR/<MODEL>_<LOSS>_best.pt.
 PREDICT_CHUNK_SLICES = 256   # slices predicted at a time; raise it if you have plenty of memory, lower it if you run out
-PATCH_OVERLAP = 32           # overlap between neighbouring patches (voxels, must be even)
+PATCH_OVERLAP = 32           # overlap between neighbouring patches (voxels, must be even). 
+                             # if using different patchsizes its better to set it to patch size/4.
 PREDICT_INPUT_DIR = "./data/volumes/"   # folder with the volumes to segment (.nii or .nii.gz); only images, no label files
 PREDICT_OUTPUT_DIR = "./predictions/"   # predictions are saved here as <volume>_pred.nii.gz
