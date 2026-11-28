@@ -9,7 +9,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-# Modified by Mahsa Amirrashedi (2026):  
+# Modified sections: 
 # - Added attention gates to the skip connections.
 # - Added deep supervision with an output layer at each decoder level.
 # - Changed the default feature channels to (64, 128, 256, 512, 1024, 64).
