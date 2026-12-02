@@ -99,6 +99,10 @@ Results go to `results/`: the best model (`*_best.pt`), the last model (`*_last.
   DOI    = {10.1007/s00429-026-03210-9}
 }
 ```
+## Important Notes
+
+All settings in this repository follow the paper and were chosen carefully for segmenting the XNH data described only there. If you apply the method to your own dataset, the settings in `config.py`, such as the patch size, the training hyperparameters, model depth SHOULD be adapted to your data to get decent segmentations. you are welcome to contace mahsaa@drcmr.dk in case you have further questions or run into an issue. 
+
 ## License 
 
 This code is released under the MIT License (see LICENSE). The files in networks/ are adapted from MONAI and remain under the Apache License 2.0, as stated at the top of each file.

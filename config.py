@@ -7,6 +7,7 @@
 DATA_DIR = "./data/"
 
 # Each volume: image and labels (file names inside DATA_DIR). Add or remove entries for your own data.
+# In our dataset FOV does not cover the entire slice. It only covers a circular region.We therefore make a foreground mask for each volume, for normalization, parch extraction and evaluation.
 # The foreground mask (the circular field of view inside each slice) is made automatically.
 # Each volume is normalized with the mean and std of the voxels inside its foreground mask.
 VOLUMES = {
@@ -54,13 +55,13 @@ VAE_WEIGHT = 0.1
 LOSS = "GDFL"
 
 # ---------------- Training ----------------
-LEARNING_RATE = 1e-4
+LEARNING_RATE = 1e-4     # for different dataset, models and training settings, you may need to adjust the learning rate (e.g. 1e-3 or 1e-5)
 LR_POWER = 0.9           # polynomial learning-rate decay: lr = LEARNING_RATE * (1 - epoch/NUM_EPOCHS) ** LR_POWER
 NUM_EPOCHS = 1000
 MIXED_PRECISION = False  # True: faster training with 16-bit numbers on the GPU (results differ slightly). Never used in the paper. 
 PATIENCE = 10            # early stopping: epochs without improvement
 EARLY_STOP_START = 800   # early stopping is only checked after this epoch
-SEED = 42                # random seed for reproducibility (affects data shuffling,weight initialization, etc.)
+SEED = 42                # random seed for reproducibility (affects data shuffling,weight initialization,patch sampling, etc.)
 
 # Folder where trained models and loss logs are saved (created if it does not exist)
 OUTPUT_DIR = "./results/"
@@ -68,8 +69,9 @@ OUTPUT_DIR = "./results/"
 # ---------------- Prediction (predict.py) ----------------
 # The model settings above (MODEL, NUM_CLASSES, N_DIM, PATCH_SIZE) must be the same as in training.
 # The model used is OUTPUT_DIR/<MODEL>_<LOSS>_best.pt.
-PREDICT_CHUNK_SLICES = 256   # slices predicted at a time; raise it if you have plenty of memory, lower it if you run out
+PREDICT_CHUNK_SLICES = 100000   # slices predicted at a time; it has been set a large number so in our case the whole volume is processed at once
+                                # if you have a memory problem, set it to a smaller number (e.g. 100) and the volume will be processed in chunks of slices
 PATCH_OVERLAP = 32           # overlap between neighbouring patches (voxels, must be even). 
-                             # if using different patchsizes its better to set it to patch size/4.
+                             # if using different patchsizes than those used in the paper, its better to set it to patch size/4.
 PREDICT_INPUT_DIR = "./data/volumes/"   # folder with the volumes to segment (.nii or .nii.gz); only images, no label files
 PREDICT_OUTPUT_DIR = "./predictions/"   # predictions are saved here as <volume>_pred.nii.gz

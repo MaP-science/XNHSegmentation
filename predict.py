@@ -7,7 +7,7 @@ The model used is OUTPUT_DIR/<MODEL>_<LOSS>_best.pt (the best model from train.p
 
 The model settings in config.py (MODEL, NUM_CLASSES, N_DIM, PATCH_SIZE) must be the same as in training.
 The volume is cut into overlapping patches (TorchIO grid sampler), each patch is predicted, and the
-patches are put back together (TorchIO grid aggregator, overlapping parts are averaged).
+patches are put back together (TorchIO grid aggregator, Note that overlapping parts are not averaged).
 To save memory, this is done in chunks of slices along the last axis.
 """
 
@@ -35,7 +35,7 @@ def predict_chunk(model, image, device):
     """Class probabilities (classes, X, Y, Z) for one chunk, from overlapping patches."""
     subject = tio.Subject(image=tio.ScalarImage(tensor=torch.from_numpy(image[None])))
     sampler = tio.GridSampler(subject, config.PATCH_SIZE, config.PATCH_OVERLAP)
-    aggregator = tio.GridAggregator(sampler, overlap_mode="average")
+    aggregator = tio.GridAggregator(sampler, overlap_mode="crop")
     for batch in DataLoader(sampler, batch_size=config.BATCH_SIZE):
         patches = batch["image"][tio.DATA].float().to(device)
         probabilities = pick_output(model(patches)).softmax(dim=1)
